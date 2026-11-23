@@ -9,7 +9,7 @@ every call is logged, and secrets are kept out of the model's context.
 ## Roadmap
 
 - [x] Minimal MCP server over stdio
-- [ ] Pass-through proxy
+- [x] Pass-through proxy
 - [ ] Tool allowlist
 - [ ] Audit log
 - [ ] Secret redaction
