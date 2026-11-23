@@ -4,11 +4,9 @@ from mcp import Client
 from mcp import StdioServerParameters
 from pathlib import Path
 
-SERVER = Path(__file__).parent / "src" / "mcp_guard" / "server.py"
-
 params = StdioServerParameters(
     command=sys.executable, 
-    args=[str(SERVER)],
+    args=[str(Path(__file__).parent / "src" / "mcp_guard" / "proxy.py")],
     )
 
 async def main() -> None:
