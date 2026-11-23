@@ -10,7 +10,7 @@ every call is logged, and secrets are kept out of the model's context.
 
 - [x] Minimal MCP server over stdio
 - [x] Pass-through proxy
-- [ ] Tool allowlist
+- [x] Tool allowlist
 - [ ] Audit log
 - [ ] Secret redaction
 - [ ] Postgres-backed audit log

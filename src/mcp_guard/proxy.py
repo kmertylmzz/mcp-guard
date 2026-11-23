@@ -1,9 +1,19 @@
 import asyncio
 import sys
 from pathlib import Path
+import tomllib
 
-from mcp import Client, StdioServerParameters, stdio_server
+from mcp import Client, StdioServerParameters, stdio_server, types
 from mcp.server import Server
+
+
+CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
+
+with open(CONFIG_PATH, "rb") as f:
+    CONFIG = tomllib.load(f)
+
+ALLOWED = set(CONFIG["servers"]["guard"]["allowed_tools"])
+
 
 DOWNSTREAM = StdioServerParameters(
     command=sys.executable,
@@ -14,12 +24,24 @@ async def main() -> None:
     async with Client(DOWNSTREAM) as downstream:
 
         async def on_list_tools(ctx, params):
-            tools = await downstream.list_tools()
-            return tools
+            result = await downstream.list_tools()
+            result.tools = [tool for tool in result.tools if tool.name in ALLOWED]
+            return result
 
         async def on_call_tool(ctx, params):
-            result = await downstream.call_tool(params.name, params.arguments)
-            return result
+            if params.name not in ALLOWED:
+                message = (
+                    f"Tool '{params.name}' is not available through this proxy. "
+                    f"Only the tools returned by tools/list can be called; "
+                    f"retrying this one will fail the same way."
+
+                )
+                return types.CallToolResult(
+                                    content=[types.TextContent(type="text", text=message)],
+                                    is_error=True
+                                )
+            
+            return  await downstream.call_tool(params.name, params.arguments)
 
         server = Server(
             "guard-proxy",

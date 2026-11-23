@@ -14,8 +14,11 @@ async def main() -> None:
         tools = await client.list_tools()
         print("TOOLS:", tools)
 
-        result = await client.call_tool("guard_ping", {"text": "Hello"})
-        print("RESULT:", result)
+        result_1 = await client.call_tool("guard_ping", {"text": "Hello"})
+        result_2 = await client.call_tool("guard_uppercase", {"text": "Hello"})
+        
+        print("RESULT:", result_1)
+        print("RESULT 2 :", result_2)
 
 if __name__ == "__main__":
     asyncio.run(main())

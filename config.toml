@@ -1,0 +1,5 @@
+# Tools the agent is allowed to see and call
+# Anything not listed here is invisible to the agent, and rejected if called
+
+[servers.guard]
+allowed_tools = ["guard_ping"]
