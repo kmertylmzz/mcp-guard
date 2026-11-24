@@ -8,6 +8,9 @@ from mcp.server import Server
 
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
+if not CONFIG_PATH.is_file():
+    raise FileNotFoundError("config.toml not found. Copy config.example.toml to config.toml.")
+
 PROJECT_ROOT = CONFIG_PATH.parent
 
 with open(CONFIG_PATH, "rb") as f:
@@ -17,7 +20,10 @@ SERVER = CONFIG["servers"]["guard"]
 ALLOWED = set(SERVER["allowed_tools"])
 
 def expand(value: str) -> str:
-    return value.replace("{python}", sys.executable).replace("{root}", str(PROJECT_ROOT))
+    return (value
+            .replace("{python}", sys.executable)
+            .replace("{root}", str(PROJECT_ROOT))
+            .replace("{home}", str(Path.home())))
 
 
 DOWNSTREAM = StdioServerParameters(

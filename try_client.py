@@ -12,14 +12,17 @@ params = StdioServerParameters(
 async def main() -> None:
     async with Client(params) as client:
         tools = await client.list_tools()
-        print("TOOLS:", tools)
-
-        result_1 = await client.call_tool("guard_ping", {"text": "Hello"})
-        result_2 = await client.call_tool("guard_uppercase", {"text": "Hello"})
+        print("Number of Tools:", len(tools.tools))
+        print("Name of Tools:", [t.name for t in tools.tools])
         
-        print("RESULT:", result_1)
-        print("RESULT 2 :", result_2)
+        result_1 = await client.call_tool("list_directory", {"path": "/home/user/mcp-sandbox"})
+        print("LIST:", result_1.content[0].text)
+        
+        result_2 = await client.call_tool("write_file", {"path": "/home/user/mcp-sandbox/hacked.txt",
+                                                         "content": "x"})
+        print("WRITE is_error:", result_2.is_error)
 
+        
 if __name__ == "__main__":
     asyncio.run(main())
 
