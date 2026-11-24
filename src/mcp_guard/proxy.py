@@ -8,16 +8,21 @@ from mcp.server import Server
 
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
+PROJECT_ROOT = CONFIG_PATH.parent
 
 with open(CONFIG_PATH, "rb") as f:
     CONFIG = tomllib.load(f)
 
-ALLOWED = set(CONFIG["servers"]["guard"]["allowed_tools"])
+SERVER = CONFIG["servers"]["guard"]
+ALLOWED = set(SERVER["allowed_tools"])
+
+def expand(value: str) -> str:
+    return value.replace("{python}", sys.executable).replace("{root}", str(PROJECT_ROOT))
 
 
 DOWNSTREAM = StdioServerParameters(
-    command=sys.executable,
-    args=[str(Path(__file__).parent / "server.py")]
+    command=expand(SERVER["command"]),
+    args=[expand(a) for a in SERVER["args"]],
 )
 
 async def main() -> None:
