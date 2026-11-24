@@ -1,0 +1,17 @@
+# Copy this file to config.toml and edit it.
+
+# The downstream MCP server and the tools the agent may use.
+# Tools not listed here are removed from the tool list and rejected if called.
+
+[servers.guard]
+command = "{python}"
+args = ["{root}/src/mcp_guard/server.py"]
+allowed_tools = ["guard_ping"]
+
+# Example: the official filesystem server, restricted to reading.
+# Create the directory first, then point the path at it.
+#
+# [servers.guard]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "{home}/mcp-sandbox"]
+# allowed_tools = ["read_text_file", "list_directory"]

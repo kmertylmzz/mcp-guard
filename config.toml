@@ -1,7 +1,0 @@
-# Tools the agent is allowed to see and call
-# Anything not listed here is invisible to the agent, and rejected if called
-
-[servers.guard]
-command = "{python}"
-args = ["{root}/src/mcp_guard/server.py"]
-allowed_tools = ["guard_ping"]
