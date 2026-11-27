@@ -15,3 +15,11 @@ allowed_tools = ["guard_ping"]
 # command = "npx"
 # args = ["-y", "@modelcontextprotocol/server-filesystem", "{home}/mcp-sandbox"]
 # allowed_tools = ["read_text_file", "list_directory"]
+
+# The audit log: one JSON line per tool list and tool call, allowed or blocked.
+# Arguments are logged as-is, so treat this file as sensitive.
+# Keep it outside any directory the downstream server can read, or the agent
+# could read it back through an allowed tool.
+
+[audit]
+path = "{root}/logs/audit.jsonl"

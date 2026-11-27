@@ -5,6 +5,7 @@ import tomllib
 
 from mcp import Client, StdioServerParameters, stdio_server, types
 from mcp.server import Server
+from mcp_guard.audit import ensure_log_writable
 
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
@@ -16,14 +17,23 @@ PROJECT_ROOT = CONFIG_PATH.parent
 with open(CONFIG_PATH, "rb") as f:
     CONFIG = tomllib.load(f)
 
+
 SERVER = CONFIG["servers"]["guard"]
 ALLOWED = set(SERVER["allowed_tools"])
+
 
 def expand(value: str) -> str:
     return (value
             .replace("{python}", sys.executable)
             .replace("{root}", str(PROJECT_ROOT))
             .replace("{home}", str(Path.home())))
+
+LOG_PATH = Path(expand(CONFIG["audit"]["path"]))
+
+try:
+    ensure_log_writable(LOG_PATH)
+except OSError as e:
+    sys.exit(f"Cannot open the audit log at {LOG_PATH}: {e}")
 
 
 DOWNSTREAM = StdioServerParameters(
