@@ -2,11 +2,13 @@ import asyncio
 import sys
 from pathlib import Path
 import tomllib
+import uuid
 
 from mcp import Client, StdioServerParameters, stdio_server, types
 from mcp.server import Server
-from mcp_guard.audit import ensure_log_writable
+from mcp_guard.audit import ensure_log_writable, append_record
 
+SESSION_ID = uuid.uuid4().hex
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
 if not CONFIG_PATH.is_file():
@@ -46,7 +48,20 @@ async def main() -> None:
 
         async def on_list_tools(ctx, params):
             result = await downstream.list_tools()
+            all_tool_names = {tool.name for tool in result.tools}
             result.tools = [tool for tool in result.tools if tool.name in ALLOWED]
+            returned = {tool.name for tool in result.tools}
+
+            record = {
+                "event": "tools_list", 
+                "session": SESSION_ID,
+                "server": "guard",
+                "returned": sorted(returned),
+                "hidden": sorted(all_tool_names - ALLOWED),
+                "missing": sorted(ALLOWED - all_tool_names)
+            }
+            
+            append_record(log_path=LOG_PATH, record=record)
             return result
 
         async def on_call_tool(ctx, params):
