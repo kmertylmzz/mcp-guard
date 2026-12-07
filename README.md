@@ -121,7 +121,7 @@ guarded. They help when writing the allowlist; they decide nothing at run time.
 - [x] Pass-through proxy
 - [x] Tool allowlist
 - [x] Verified against the official filesystem server
-- [ ] Audit log
+- [ ] Audit log (in progress)
 - [ ] Secret redaction
 - [ ] Postgres-backed audit log
 - [ ] Package and publish

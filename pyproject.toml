@@ -1,7 +1,8 @@
 [project]
 name = "mcp-guard"
 version = "0.1.0"
-description = "Add your description here"
+description = "A guardrail proxy for MCP servers: tool allowlisting between a coding agent and the servers it uses."
+license = "MIT"
 readme = "README.md"
 authors = [
     { name = "Kerim Mert Yılmaz", email = "150892716+kmertylmzz@users.noreply.github.com" }
